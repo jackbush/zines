@@ -1,5 +1,5 @@
 ---
-// The library: every zine on a shelf, then the preview "zine" after the last one.
+// The library: every zine on a shelf. /preview is left off it on purpose.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopBar from '../components/TopBar.astro';
 import { PAGE_ASPECT } from '../lib/sheet';
@@ -36,8 +36,7 @@ const EAGER = PER_ROW_MAX;
   <TopBar home backHidden heroWidth={3.25}>Zines</TopBar>
   <main>
     <!-- Every cover draws a shelf line wider than the shelf, and the shelf clips it at its padding,
-         so each row gets one unbroken line, a short last row included, with no JS. The preview
-         "zine" is the last item, wherever it falls. -->
+         so each row gets one unbroken line, a short last row included, with no JS. -->
     <ul class="shelves" style={`--aspect:${PAGE_ASPECT};--gutter:${GUTTER}px;--max-h:${MAX_HEIGHT * 100}dvh`}>
       {zines.map((zine, i) => (
         <li>
@@ -47,12 +46,6 @@ const EAGER = PER_ROW_MAX;
           </a>
         </li>
       ))}
-      <li>
-        <a href={url('preview/')} data-zine>
-          <span class="cover"><span class="placeholder">Preview</span></span>
-          <span class="name">Preview</span>
-        </a>
-      </li>
     </ul>
   </main>
 </BaseLayout>
@@ -88,11 +81,10 @@ const EAGER = PER_ROW_MAX;
     content: ''; position: absolute; top: 100%; left: 50%; width: 200vw; height: 6px;
     transform: translateX(-50%); background: var(--ink); pointer-events: none;
   }
-  img, .placeholder { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: var(--paper); transition: transform 0.12s; }
-  .placeholder { aspect-ratio: var(--aspect); display: grid; place-items: center; border-style: dashed; color: var(--ink-dim); }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: var(--paper); transition: transform 0.12s; }
   .name { display: block; margin-top: 14px; font-size: 14px; text-align: center; }
-  a:hover img, a:hover .placeholder { transform: translateY(-3px); }
+  a:hover img { transform: translateY(-3px); }
   a:focus-visible { outline: none; }
-  a:focus-visible img, a:focus-visible .placeholder { outline: 2px solid var(--ink); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { img, .placeholder { transition: none; } }
+  a:focus-visible img { outline: 2px solid var(--ink); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { img { transition: none; } }
 </style>

@@ -3,4 +3,8 @@
 // `buy` (a Ko-fi shop item URL) adds a "Buy a copy" link to its page, `download: true` offers the
 // sheet itself to print, and `background` (hex) colours its page below the top bar. See
 // src/lib/manifest.ts.
-export default [{ name: 'Sample', download: true }];
+export default [
+  { name: 'New Forest: The Eel' },
+  { name: 'New Forest: The Oyster' },
+  { name: 'New Forest: The Jellyfish' },
+];

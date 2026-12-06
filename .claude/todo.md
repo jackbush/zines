@@ -4,8 +4,6 @@ How the site works is in `CLAUDE.md` and `README.md`; this file is only what's l
 
 ## Open
 
-- [ ] Check the panel map (`src/lib/sheet.ts`) against one of your real sheets in `/preview`.
-- [ ] Replace the navy `Sample` in `src/zines/` with real zines and their Ko-fi `buy` links.
 - [ ] Share image and PNG home-screen icons. BaseLayout leaves out `og:image` until there is one.
 - [ ] Bar's bottom border reported missing on a zine with its own `background`. It rendered in Chrome at 1×, 1.5× and 2×. Waiting on which browser, and a screenshot.
 - [ ] Not tested yet: real touch swipes on a phone, dragging a file in by hand, Safari and Firefox.
